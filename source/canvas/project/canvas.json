@@ -1,0 +1,421 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Chat1Question.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 01 首题与回复选项",
+      "w": 402,
+      "x": 0,
+      "y": 8600
+    },
+    "Chat2Thinking.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 02 分析中（三点旋转融合）",
+      "w": 402,
+      "x": 482,
+      "y": 8600
+    },
+    "Chat3Recommend.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 03 完成并推荐匹配",
+      "w": 402,
+      "x": 964,
+      "y": 8600
+    },
+    "Chat4Sheet.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 04 匹配方式弹窗",
+      "w": 402,
+      "x": 1446,
+      "y": 8600
+    },
+    "Chat5Later.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 05 稍后匹配（入口固定底部）",
+      "w": 402,
+      "x": 1928,
+      "y": 8600
+    },
+    "Chat6Menu.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 06 右上角更多 → 开始匹配",
+      "w": 402,
+      "x": 2410,
+      "y": 8600
+    },
+    "Chat7MenuMatch.dc.html": {
+      "h": 874,
+      "title": "每日对话 · 07 从更多进入的匹配浮层（Maybe later 回到对话）",
+      "w": 402,
+      "x": 2892,
+      "y": 8600
+    },
+    "Messages.dc.html": {
+      "h": 874,
+      "title": "私聊 · 消息列表",
+      "w": 402,
+      "x": 482,
+      "y": 6100
+    },
+    "Onb1009Generating.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "10-09 · 标签 / 头像仍在生成（生成中状态）",
+      "w": 402,
+      "x": 0,
+      "y": 9900
+    },
+    "Plaza.dc.html": {
+      "h": 1900,
+      "title": "广场 · For you",
+      "w": 402,
+      "x": 0,
+      "y": 6100
+    },
+    "ProfileMe.dc.html": {
+      "h": 1589,
+      "is_interactive": true,
+      "title": "我的主页（重力标签 · 点封面摇晃）",
+      "w": 402,
+      "x": 0,
+      "y": 3900
+    },
+    "ProfileMeB.dc.html": {
+      "h": 1683,
+      "is_interactive": true,
+      "title": "我的主页 · 背景方案 B（粉紫云雾图）",
+      "w": 402,
+      "x": 1025,
+      "y": 3900
+    },
+    "ProfileMeScroll.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "我的主页 · 帖子上滑效果（自动演示，滚动/点按可手动接管）",
+      "w": 402,
+      "x": 1507,
+      "y": 3900
+    },
+    "ProfileOther.dc.html": {
+      "h": 1151,
+      "is_interactive": true,
+      "title": "他人主页 · 未关注（蓝调封面 · 重力标签）",
+      "w": 402,
+      "x": 482,
+      "y": 3900
+    },
+    "TextMatchSuccess.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "文字匹配 · 匹配成功（匹配中用左边的球体思考页；这里只有头像碰撞 → Match degree 86% · Chat now!，循环演示）",
+      "w": 402,
+      "x": 482,
+      "y": 2650
+    },
+    "TextThink.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "文字匹配 · 思考过程（雾蓝 · 点球重播）",
+      "w": 402,
+      "x": 0,
+      "y": 2650
+    },
+    "V2Launch.dc.html": {
+      "h": 874,
+      "title": "V2 · 17-01 启动页（语音球）",
+      "w": 402,
+      "x": 0,
+      "y": 1300
+    },
+    "V2LaunchAccent.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "V2 · 17-01 启动页（无球 · 声波）",
+      "w": 402,
+      "x": 1446,
+      "y": 1300
+    },
+    "V2Think1.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "V2 · 普通语音思考过程（紫色 · 点球重播）",
+      "w": 402,
+      "x": 482,
+      "y": 1300
+    },
+    "V2VoiceThink1.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "V2 · 加速语音思考过程（珊瑚 · 点球重播）",
+      "w": 402,
+      "x": 964,
+      "y": 1300
+    },
+    "VoiceCall.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "V2 · 语音通话（双方未揭面 · Popup 设计语言）",
+      "w": 402,
+      "x": 1928,
+      "y": 1300
+    },
+    "VoiceCallAura.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音通话 · 面具方案 1：Aura 光晕",
+      "w": 402,
+      "x": 2410,
+      "y": 1300
+    },
+    "VoiceCallMask.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音通话 · 面具方案 3：假面舞会",
+      "w": 402,
+      "x": 2892,
+      "y": 1300
+    },
+    "VoiceCallRevealSweep.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音通话 · 对方已揭面（Figma 935:2922）· Reveal 按钮扫光：0.9s 扫过 + 停 1.7s，每 2.6s 一次，外发光同步呼吸",
+      "w": 402,
+      "x": 3374,
+      "y": 1300
+    },
+    "VoiceDeviceFail.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 设备检测失败（网络异常 · 按东南亚版布局：清单在上、提示在下、按钮贴底）",
+      "w": 402,
+      "x": 1928,
+      "y": 12806
+    },
+    "VoiceEnded.dc.html": {
+      "h": 874,
+      "title": "语音通话 · 结束 · 有次数（打星）",
+      "w": 402,
+      "x": 1928,
+      "y": 11200
+    },
+    "VoiceEndedNone.dc.html": {
+      "h": 874,
+      "title": "语音通话 · 结束 · 无次数（点 Standard 的提示）",
+      "w": 402,
+      "x": 2410,
+      "y": 11200
+    },
+    "VoiceFail.dc.html": {
+      "h": 874,
+      "title": "语音匹配 · 匹配失败 · 有次数",
+      "w": 402,
+      "x": 964,
+      "y": 11200
+    },
+    "VoiceFailNone.dc.html": {
+      "h": 874,
+      "title": "语音匹配 · 匹配失败 · 无次数（点 Standard 的提示）",
+      "w": 402,
+      "x": 1446,
+      "y": 11200
+    },
+    "VoiceMatchSuccess.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 匹配成功（头像碰撞即出标题，元素出齐 1s 后进入语音通话 · 点画板重播）",
+      "w": 402,
+      "x": 482,
+      "y": 12806
+    },
+    "VoiceNetCheck.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 网络检测（独立页，仅作参考；检测已放进思考页球体下方）",
+      "w": 402,
+      "x": 0,
+      "y": 12806
+    },
+    "VoicePriorityReceived.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 加速卡匹配成功 · 被匹配方（对方带光尾冲向你 · Special Call · 点画板重播）",
+      "w": 402,
+      "x": 1446,
+      "y": 12806
+    },
+    "VoicePrioritySuccess.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 加速卡匹配成功 · 主动方（柔光旋转收束 → 头像弹出碰撞，元素出齐 1s 后进入语音通话 · 点画板重播）",
+      "w": 402,
+      "x": 964,
+      "y": 12806
+    },
+    "VoiceQueue.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 排队中（Skip the line）",
+      "w": 402,
+      "x": 0,
+      "y": 11200
+    },
+    "VoiceTurn.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音匹配 · 排队成功 · 轮到你",
+      "w": 402,
+      "x": 482,
+      "y": 11200
+    },
+    "VoiceCallMinimized.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "语音通话 · 缩小成悬浮球（点右上角 ⤡ → 通话页收进右上角的小球，可浏览其他 tab；小球可拖动、松手吸边，点小球展开回通话页）",
+      "w": 402,
+      "x": 3856,
+      "y": 1300
+    },
+    "AvatarFailPhoto.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "12-03 · 头像结果 / 生成失败 · 照片问题（没识别到脸：取景框 + 拍摄小贴士，主按钮 Retake Selfie）",
+      "w": 402,
+      "x": 482,
+      "y": 9900
+    },
+    "AvatarFailServer.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "12-04 · 头像结果 / 生成失败 · 服务端出错（重试图标 + 自拍未保存提示，主按钮 Try Again）",
+      "w": 402,
+      "x": 964,
+      "y": 9900
+    },
+    "AvatarGenerating.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "title": "12-05 · 头像结果 / 仍在生成（剪影扫光 + 分步进度，生成完成后模糊→清晰揭晓、主按钮点亮 · 10s 循环演示）",
+      "w": 402,
+      "x": 1446,
+      "y": 9900
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-12T03:25:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "title10": {
+      "kind": "title1",
+      "maxW": 2330,
+      "text": "Voice Match · 设备检测 / 匹配成功 / 加速匹配成功（北美，参考东南亚版）",
+      "w": 240,
+      "x": 0,
+      "y": 12506
+    },
+    "title2": {
+      "kind": "title1",
+      "maxW": 4258,
+      "text": "V2 · 社交为主，珍珠球",
+      "w": 240,
+      "x": 0,
+      "y": 1000
+    },
+    "title3": {
+      "bold": true,
+      "size": 72,
+      "text": "Text Match · 文字匹配（雾蓝）",
+      "w": 1192,
+      "x": 0,
+      "y": 2350
+    },
+    "title4": {
+      "kind": "title1",
+      "maxW": 1848,
+      "text": "Profile · 个人主页 / 他人主页",
+      "w": 240,
+      "x": 0,
+      "y": 3600
+    },
+    "title5": {
+      "kind": "title1",
+      "maxW": 884,
+      "text": "Plaza · 广场 / Messages · 私聊",
+      "w": 240,
+      "x": 0,
+      "y": 5800
+    },
+    "title6": {
+      "kind": "title1",
+      "maxW": 3294,
+      "text": "Daily Chat · 每日对话（首页 Talk with Popup 进入）",
+      "w": 240,
+      "x": 0,
+      "y": 8300
+    },
+    "title7": {
+      "kind": "title1",
+      "maxW": 1848,
+      "text": "Onboarding · 注册（北美）",
+      "w": 240,
+      "x": 0,
+      "y": 9600
+    },
+    "title8": {
+      "kind": "title1",
+      "maxW": 2812,
+      "text": "Voice Match · 排队 / 失败 / 结束（北美，参考东南亚版）",
+      "w": 240,
+      "x": 0,
+      "y": 10900
+    }
+  },
+  "order": [
+    "V2Launch.dc.html",
+    "V2Think1.dc.html",
+    "V2VoiceThink1.dc.html",
+    "V2LaunchAccent.dc.html",
+    "VoiceCall.dc.html",
+    "VoiceCallAura.dc.html",
+    "VoiceCallMask.dc.html",
+    "VoiceCallRevealSweep.dc.html",
+    "VoiceCallMinimized.dc.html",
+    "TextThink.dc.html",
+    "TextMatchSuccess.dc.html",
+    "ProfileMe.dc.html",
+    "ProfileOther.dc.html",
+    "ProfileMeB.dc.html",
+    "ProfileMeScroll.dc.html",
+    "Plaza.dc.html",
+    "Messages.dc.html",
+    "Chat1Question.dc.html",
+    "Chat2Thinking.dc.html",
+    "Chat3Recommend.dc.html",
+    "Chat4Sheet.dc.html",
+    "Chat5Later.dc.html",
+    "Chat6Menu.dc.html",
+    "Chat7MenuMatch.dc.html",
+    "Onb1009Generating.dc.html",
+    "AvatarFailPhoto.dc.html",
+    "AvatarFailServer.dc.html",
+    "AvatarGenerating.dc.html",
+    "VoiceQueue.dc.html",
+    "VoiceTurn.dc.html",
+    "VoiceFail.dc.html",
+    "VoiceFailNone.dc.html",
+    "VoiceEnded.dc.html",
+    "VoiceEndedNone.dc.html",
+    "VoiceNetCheck.dc.html",
+    "VoiceMatchSuccess.dc.html",
+    "VoicePrioritySuccess.dc.html",
+    "VoicePriorityReceived.dc.html",
+    "VoiceDeviceFail.dc.html"
+  ],
+  "pages": [],
+  "title": "Voice Match AI 思考流程"
+}

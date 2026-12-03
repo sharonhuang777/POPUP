@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Avatar still generating</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* one 10s demo cycle: 0–6.5s still generating → 6.5s avatar arrives → hold → loop */
+@keyframes agSweep{0%{transform:translateX(-260px)}100%{transform:translateX(300px)}}
+@keyframes agBreath{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.07)}}
+@keyframes agSpin{to{transform:rotate(360deg)}}
+@keyframes agSpark{0%,100%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}70%{opacity:.5;transform:scale(.8)}}
+@keyframes agBar{0%{width:4%}22%{width:34%}44%{width:62%}64%{width:88%}65%,100%{width:100%}}
+@keyframes agStep1{0%,21%{opacity:1;transform:none}23%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes agStep2{0%,21%{opacity:0;transform:translateY(6px)}23%,43%{opacity:1;transform:none}45%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes agStep3{0%,43%{opacity:0;transform:translateY(6px)}45%,64%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes agGenOut{0%,64%{opacity:1}70%,96%{opacity:0}100%{opacity:1}}
+@keyframes agDoneIn{0%,64%{opacity:0}70%,96%{opacity:1}100%{opacity:0}}
+@keyframes agReveal{0%,64%{opacity:0;filter:blur(18px);transform:scale(1.06)}74%,96%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(18px);transform:scale(1.06)}}
+@keyframes agFlash{0%,64%{opacity:0}67%{opacity:.85}76%,100%{opacity:0}}
+@keyframes agBtn{0%,64%{opacity:.45}70%,96%{opacity:1}100%{opacity:.45}}
+.ag-cycle{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.ag-sweep{animation:agSweep 1.8s cubic-bezier(.45,.05,.55,.95) infinite}
+.ag-halo{animation:agBreath 2.6s ease-in-out infinite}
+.ag-spin{animation:agSpin .9s linear infinite;transform-origin:50% 50%}
+.ag-spark{transform-box:fill-box;transform-origin:center;animation:agSpark 1.8s ease-in-out infinite}
+.ag-bar{animation-name:agBar;animation-timing-function:cubic-bezier(.3,.6,.4,1)}
+.ag-s1{animation-name:agStep1}.ag-s2{animation-name:agStep2}.ag-s3{animation-name:agStep3}
+.ag-gen{animation-name:agGenOut}.ag-done{animation-name:agDoneIn}
+.ag-reveal{animation-name:agReveal;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.ag-flash{animation-name:agFlash}
+.ag-btn{animation-name:agBtn}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif; color: #2E2440; background: radial-gradient(90% 55% at 100% 8%, rgba(255,214,188,0.72), rgba(255,214,188,0) 70%), radial-gradient(70% 40% at 0% 72%, rgba(196,178,245,0.55), rgba(196,178,245,0) 70%), radial-gradient(60% 35% at 90% 100%, rgba(190,170,250,0.6), rgba(190,170,250,0) 70%), linear-gradient(180deg, #FBF7F6 0%, #F6EFF4 55%, #F1ECF8 100%)">
+
+  <button aria-label="Back" style="position: absolute; left: 16px; top: 56px; width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.44); border: 1px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#53416E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+  </button>
+  <div style="position: absolute; left: 0; top: 63px; width: 402px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase">Popup</div>
+
+  <div style="position: absolute; left: 20px; top: 116px; font-size: 13px; font-weight: 500; color: #5E5470">made for jules</div>
+  <!-- header: generating copy → result copy -->
+  <div class="ag-cycle ag-gen" style="position: absolute; left: 20px; top: 136px; width: 362px">
+    <div style="font-size: 32px; font-weight: 700; line-height: 38px; letter-spacing: -0.5px; white-space: nowrap">Creating your avatar…</div>
+    <div style="margin-top: 6px; font-size: 14px; line-height: 19px; color: #6E6380">This can take a minute or two.</div>
+  </div>
+  <div class="ag-cycle ag-done" style="position: absolute; left: 20px; top: 136px; width: 362px; opacity: 0">
+    <div style="font-size: 32px; font-weight: 700; line-height: 38px; letter-spacing: -0.5px; white-space: nowrap">Meet your Popup avatar.</div>
+    <div style="margin-top: 6px; font-size: 14px; line-height: 19px; color: #6E6380">Created from your private selfie.</div>
+  </div>
+
+  <!-- card: same slot as the avatar result -->
+  <div style="position: absolute; left: 16px; top: 222px; width: 370px; height: 490px; box-sizing: border-box; border-radius: 30px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.9); background: radial-gradient(80% 60% at 50% 34%, rgba(214,200,255,0.55), rgba(214,200,255,0) 70%), radial-gradient(90% 55% at 50% 108%, rgba(186,166,246,0.55), rgba(186,166,246,0) 72%), linear-gradient(170deg, rgba(255,255,255,0.78) 0%, rgba(248,242,252,0.62) 55%, rgba(238,231,250,0.7) 100%); box-shadow: 0 24px 50px rgba(120,90,180,0.14), inset 0 1px 1px #FFFFFF">
+
+    <!-- generating layer -->
+    <div class="ag-cycle ag-gen" style="position: absolute; inset: -1.5px">
+      <div class="ag-halo" aria-hidden="true" style="position: absolute; left: 65px; top: 40px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(205,190,255,0.65) 0%, rgba(205,190,255,0) 68%)"></div>
+      <svg width="370" height="490" viewBox="0 0 370 490" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+        <defs>
+          <linearGradient id="agBody" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="490"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.42" stop-color="#F1EBFE"></stop><stop offset="1" stop-color="#DCD0F8"></stop></linearGradient>
+          <linearGradient id="agEdge" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="490"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"></stop><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.8"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"></stop></linearGradient>
+          <radialGradient id="agHi"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+          <radialGradient id="agSh"><stop offset="0" stop-color="#9C86D9" stop-opacity="0.28"></stop><stop offset="1" stop-color="#9C86D9" stop-opacity="0"></stop></radialGradient>
+          <radialGradient id="agLow"><stop offset="0" stop-color="#B9A6EE" stop-opacity="0.35"></stop><stop offset="1" stop-color="#B9A6EE" stop-opacity="0"></stop></radialGradient>
+          <clipPath id="agSil"><path d="M12 490 C 14 404, 42 346, 98 326 C 128 316, 152 304, 158 286 C 161 276, 161 262, 160 248 C 147 240, 133 226, 126 208 C 119 190, 117 166, 118 142 C 119 104, 148 80, 185 80 C 222 80, 251 104, 252 142 C 253 166, 251 190, 244 208 C 237 226, 223 240, 210 248 C 209 262, 209 276, 212 286 C 218 304, 242 316, 272 326 C 328 346, 356 404, 358 490 Z"></path></clipPath>
+          <linearGradient id="agShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9A4FF" stop-opacity="0"></stop><stop offset="0.5" stop-color="#B9A4FF" stop-opacity="0.55"></stop><stop offset="1" stop-color="#FFC9DE" stop-opacity="0"></stop></linearGradient>
+          </defs>
+        <path d="M12 490 C 14 404, 42 346, 98 326 C 128 316, 152 304, 158 286 C 161 276, 161 262, 160 248 C 147 240, 133 226, 126 208 C 119 190, 117 166, 118 142 C 119 104, 148 80, 185 80 C 222 80, 251 104, 252 142 C 253 166, 251 190, 244 208 C 237 226, 223 240, 210 248 C 209 262, 209 276, 212 286 C 218 304, 242 316, 272 326 C 328 346, 356 404, 358 490 Z" fill="url(#agBody)"></path>
+      <g clip-path="url(#agSil)">
+        <ellipse cx="160" cy="118" rx="70" ry="62" fill="url(#agHi)"></ellipse>
+        <ellipse cx="185" cy="262" rx="40" ry="20" fill="url(#agSh)"></ellipse>
+        <ellipse cx="185" cy="520" rx="210" ry="150" fill="url(#agLow)"></ellipse>
+        <rect class="ag-sweep" x="0" y="0" width="150" height="490" fill="url(#agShine)" transform="skewX(-18)"></rect>
+      </g>
+      <path d="M12 490 C 14 404, 42 346, 98 326 C 128 316, 152 304, 158 286 C 161 276, 161 262, 160 248 C 147 240, 133 226, 126 208 C 119 190, 117 166, 118 142 C 119 104, 148 80, 185 80 C 222 80, 251 104, 252 142 C 253 166, 251 190, 244 208 C 237 226, 223 240, 210 248 C 209 262, 209 276, 212 286 C 218 304, 242 316, 272 326 C 328 346, 356 404, 358 490 Z" fill="none" stroke="url(#agEdge)" stroke-width="1.5"></path>
+        <!-- sparkles around the head -->
+        <path class="ag-spark" d="M272 104l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFFFFF"></path>
+        <path class="ag-spark" d="M96 182l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#FFFFFF" style="animation-delay: .6s"></path>
+        <path class="ag-spark" d="M262 224l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFFFFF" style="animation-delay: 1.2s"></path>
+      </svg>
+
+      <!-- status: no progress bar (finish time is unknown); spinner + rotating status line, then a quiet promise -->
+      <div style="position: absolute; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 18px 0 14px; width: 232px; border-radius: 999px; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 22px rgba(110,84,170,0.12)">
+          <svg class="ag-spin" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9" fill="none" stroke="#E4DBFB" stroke-width="3"></circle><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#7356D4" stroke-width="3" stroke-linecap="round"></path></svg>
+          <div style="position: relative; flex: 1; height: 20px; font-size: 14px; font-weight: 600; line-height: 20px; color: #3E3352">
+            <span class="ag-cycle ag-s1" style="position: absolute; left: 0; top: 0">Reading your selfie</span>
+            <span class="ag-cycle ag-s2" style="position: absolute; left: 0; top: 0; opacity: 0">Sketching your look</span>
+            <span class="ag-cycle ag-s3" style="position: absolute; left: 0; top: 0; opacity: 0">Adding final touches</span>
+          </div>
+        </div>
+        <div style="font-size: 12px; line-height: 16px; color: #7A6E92">It'll appear here as soon as it's ready.</div>
+      </div>
+    </div>
+
+    <!-- result arrives: blur-to-sharp -->
+    <img class="ag-cycle ag-reveal" src="./img/avatar-result-demo.jpg" alt="" style="position: absolute; inset: -1.5px; width: 370px; height: 490px; object-fit: cover; opacity: 0">
+    <div class="ag-cycle ag-flash" aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%); opacity: 0; pointer-events: none"></div>
+  </div>
+
+  <!-- primary: disabled while generating, wakes up when the avatar lands -->
+  
+  <button style="position: absolute; left: 16px; top: 730px; width: 370px; height: 51px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.95); border-radius: 18px; background: rgba(255,255,255,0.42); font-family: inherit; font-size: 17px; font-weight: 600; color: #5E5470; cursor: pointer">Choose A Ready-Made Look</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

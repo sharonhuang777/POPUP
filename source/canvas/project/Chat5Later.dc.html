@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily chat · Maybe later</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes triSpin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+.tri-orbit{transform-origin:20px 20px;animation:triSpin 1.3s linear infinite}
+.busy-dot{animation:blink 1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.tri-orbit,.busy-dot{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif; color: #352D46; background: radial-gradient(90% 55% at 100% 8%, rgba(255,214,188,0.72), rgba(255,214,188,0) 70%), radial-gradient(70% 40% at 0% 72%, rgba(196,178,245,0.55), rgba(196,178,245,0) 70%), radial-gradient(60% 35% at 90% 100%, rgba(190,170,250,0.6), rgba(190,170,250,0) 70%), linear-gradient(180deg, #FBF7F6 0%, #F6EFF4 55%, #F1ECF8 100%)">
+
+  <div style="position: absolute; left: 0; top: 54px; width: 402px; height: 52px; display: flex; align-items: center; justify-content: center">
+    <button aria-label="Back" style="position: absolute; left: 16px; top: 4px; width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.44); border: 1px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#53416E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button aria-label="More" style="position: absolute; right: 16px; top: 4px; width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.44); border: 1px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#53416E" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>
+    </button>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <img src="./img/orb-static.png" alt="" style="width: 34px; height: 34px; border-radius: 50%; display: block">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <div style="font-size: 14px; font-weight: 700; letter-spacing: -0.2px">Popup AI</div>
+        <div style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #766781"><span style="width: 5px; height: 5px; border-radius: 50%; background: #E0D4EE"></span><span>done for today</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; top: 116px; width: 402px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; color: #766781">TODAY · 3 QUESTIONS · DONE</div>
+
+  <div style="position: absolute; left: 16px; top: 148px; width: 370px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: flex-end; gap: 8px">
+      <img src="./img/orb-static.png" alt="" style="width: 32px; height: 32px; border-radius: 50%; flex: none">
+      <div style="max-width: 300px; padding: 8px 12px 9px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -0.4px; border: 1px solid #FFFFFF; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,0.5)"><div style="font-weight: 600; letter-spacing: -0.3px; margin-bottom: 6px">Here&#39;s what I&#39;m taking from today</div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 8px"><span style="width: 5px; height: 5px; margin-top: 8px; border-radius: 50%; background: #A88CE6; flex: none"></span><span>You stay when a conversation turns honest without feeling forced.</span></div><div style="display: flex; gap: 8px"><span style="width: 5px; height: 5px; margin-top: 8px; border-radius: 50%; background: #A88CE6; flex: none"></span><span>Small remembered details make you feel genuinely seen.</span></div><div style="display: flex; gap: 8px"><span style="width: 5px; height: 5px; margin-top: 8px; border-radius: 50%; background: #A88CE6; flex: none"></span><span>You want connection to feel deep and honest.</span></div></div></div>
+    </div>
+    <div style="display: flex; padding-left: 40px; margin-top: -2px">
+      <div style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.9); font-size: 12px; font-weight: 500; color: #766781">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z" fill="#9B7FF0"/><circle cx="18.5" cy="17.5" r="2" fill="#C7B6F5"/></svg>
+        Memory updated
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 8px">
+      <img src="./img/orb-static.png" alt="" style="width: 32px; height: 32px; border-radius: 50%; flex: none">
+      <div style="max-width: 300px; padding: 8px 12px 9px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -0.4px; border: 1px solid #FFFFFF; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,0.5)">I know you a little better now. Want me to find someone who may genuinely fit?</div>
+    </div>
+    <div style="display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px">
+      <div style="max-width: 300px; padding: 8px 12px 9px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -0.4px; border: 1px solid rgba(255,255,255,0.55); border-radius: 16px 16px 4px 16px; background: linear-gradient(135deg, #A47CFA 0%, #8450F2 100%); color: #FFFFFF">Maybe later</div>
+      <img src="./img/avatar.png" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex: none; background: #1A1024; box-shadow: 0 0 0 1.5px #FFFFFF">
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 8px">
+      <img src="./img/orb-static.png" alt="" style="width: 32px; height: 32px; border-radius: 50%; flex: none">
+      <div style="max-width: 300px; padding: 8px 12px 9px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -0.4px; border: 1px solid #FFFFFF; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,0.5)">No rush. I&#39;ll keep both ways in right here — tap whenever it feels right.</div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 402px; height: 220px; background: linear-gradient(180deg, rgba(247,243,252,0), rgba(247,243,252,0.8) 50%, #F7F3FC)"></div>
+  <div style="position: absolute; left: 16px; bottom: 30px; width: 370px; box-sizing: border-box; padding: 12px; border-radius: 24px; background: rgba(255,255,255,0.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.9); box-shadow: inset 0 1px 0.7px rgba(255,255,255,0.85), 0 8px 24px rgba(83,65,110,0.08)">
+    <div style="display: flex; align-items: center; gap: 6px; padding: 0 4px; font-size: 12px; font-weight: 500; color: #766781">
+      <span style="width: 5px; height: 5px; border-radius: 50%; background: #A88CE6"></span>That&#39;s all for today · new questions tomorrow
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 10px">
+      <div style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: rgba(255,255,255,0.75); border: 1px solid #FFFFFF; box-shadow: 0 2px 8px rgba(83,65,110,0.06)">
+        <img src="./img/match-text.png" alt="" style="width: 42px; margin: 0 -3px; flex: none">
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14.5px; font-weight: 700; color: #513776; letter-spacing: -0.3px; line-height: 18px">Text Match</div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #9986B3">20 free today</div>
+        </div>
+        <span style="color: #513776; font-size: 14px">→</span>
+      </div>
+      <div style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: rgba(255,255,255,0.75); border: 1px solid #FFFFFF; box-shadow: 0 2px 8px rgba(83,65,110,0.06)">
+        <img src="./img/match-voice.png" alt="" style="width: 42px; margin: 0 -3px; flex: none">
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14.5px; font-weight: 700; color: #513776; letter-spacing: -0.3px; line-height: 18px">Voice Match</div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #9986B3">3 free today</div>
+        </div>
+        <span style="color: #513776; font-size: 14px">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
