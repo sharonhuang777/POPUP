@@ -17,7 +17,7 @@ iframe.on{opacity:1;visibility:visible;z-index:1;transition:opacity .18s ease,vi
 .phone.dark .status{color:#fff}.phone.dark .home-ind{background:#fff;opacity:.7}.phone.dark{background:#1F1540}
 .island{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;border-radius:20px;background:#000;z-index:3;pointer-events:none}
 .home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#1B1722;opacity:.85;z-index:2;pointer-events:none}
-.side{position:absolute;left:100%;top:50%;margin-left:44px;width:220px;transform:translateY(-50%)}
+.side{position:absolute;left:100%;top:50%;margin-left:44px;width:300px;transform:translateY(-50%);max-height:894px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}
 .side h1{margin:0;font-size:22px;font-weight:700}
 .side p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .side button{margin-top:16px;height:36px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;color:var(--ink);font:500 14px 'Outfit',sans-serif;cursor:pointer}
@@ -71,6 +71,15 @@ body.m .island,body.m .status,body.m .home-ind,body.m .side{display:none}
 .toast{position:absolute;left:36px;right:36px;top:420px;z-index:5;padding:13px 18px;border-radius:16px;background:rgba(24,18,38,0.9);border:1px solid rgba(255,255,255,0.14);box-shadow:0 14px 34px rgba(20,10,50,0.30);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 14px/1.4 'Outfit',sans-serif;text-align:center;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .22s ease,transform .3s cubic-bezier(.34,1.4,.64,1)}
 .toast.on{opacity:1;transform:none}
 .fab:active{transform:scale(.9)}
+/* avatar editing: completion notice and light toast, shown over any page */
+.avn{position:absolute;left:16px;top:52px;width:370px;height:68px;z-index:5;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:22px;background:#fff;color:#352D46;box-shadow:0 10px 28px rgba(59,36,112,.2);transform:translateY(-140px);opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .25s ease,visibility 0s linear .42s;font-family:'Outfit',sans-serif}
+.avn.on{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .25s ease}
+.avn .o{flex:1;display:flex;align-items:center;gap:12px;height:68px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.avn .th{width:44px;height:44px;border-radius:50%;background:#FDE7EB center/cover;color:#D93A55;display:flex;align-items:center;justify-content:center;flex:none}
+.avn b{display:block;font-size:15px;line-height:19px;font-weight:600}.avn small{display:block;margin-top:2px;font-size:12.5px;line-height:16px;color:#766781}.avn.ok small{color:#6A48D6;font-weight:500}
+.avn .x{width:40px;height:44px;padding:0;border:0;background:none;color:#766781;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.avt{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:792px;z-index:5;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 16px;border-radius:22px;background:rgba(53,45,70,.94);box-shadow:0 8px 20px rgba(59,36,112,.22);color:#fff;font:500 14px/18px 'Outfit',sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .3s cubic-bezier(.3,1.3,.5,1)}
+.avt.on{opacity:1;transform:none}.avt.info{padding-left:18px}.avt.info svg{display:none}
 </style>
 <div class="stage" id="stage">
   <div class="phone">
@@ -82,6 +91,8 @@ body.m .island,body.m .status,body.m .home-ind,body.m .side{display:none}
     </nav>
     <button type="button" class="fab hide" id="fab" aria-label="Create a post"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#101010" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M10 1.4v17.2M1.4 10h17.2"/></svg></button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="avn" id="avn" role="status"><button type="button" class="o"><span class="th"></span><span><b></b><small></small></span></button><button type="button" class="x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="avt" id="avt" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EF0BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span></span></div>
     <div class="mini" id="mini" role="button" aria-label="Back to your call"><div class="mb"><span class="mr" aria-hidden="true"></span><span class="mr r2" aria-hidden="true"></span><div class="mclip"><img alt=""></div></div><div class="mt"><i aria-hidden="true"></i><span>00:00</span></div></div>
     <div class="island" aria-hidden="true"></div>
     <div class="status" aria-hidden="true">
@@ -98,7 +109,34 @@ body.m .island,body.m .status,body.m .home-ind,body.m .side{display:none}
     <h1>Popup 交互 Demo</h1>
     <p>从首页点「Talk with Popup」进入每日对话，答完 3 题后可选择匹配或稍后；点「Text Match」或「Voice Match」直接进入匹配流程。</p>
     <p>语音匹配：第 1 次 Standard 思考 → 排队 → 轮到你（Regular 失败一次）；第 2 次 Standard 普通匹配成功；第 3 次被加速卡用户匹配到。Priority 走加速卡匹配成功。文字匹配：思考 → 头像轮换、共同标签逐个点亮 → 匹配成功。也可以用下面的按钮直接切到某个状态。</p>
+    <p>修改头像：个人主页点头像或小铅笔，或从右上角设置进入。演示里约 7 秒生成完，中途可以离开。</p>
     <button type="button" id="restart">回到首页</button>
+    <div class="jump" aria-label="修改头像状态">
+      <h2>修改头像</h2>
+      <div>
+        <button type="button" data-av="entry">从个人主页进入</button>
+        <button type="button" data-av="first">有次数</button>
+        <button type="button" data-av="none">无生成历史</button>
+        <button type="button" data-av="cool">无次数 + New</button>
+        <button type="button" data-av="hist">历史 30 个</button>
+        <button type="button" data-av="broken">单张图失败</button>
+        <button type="button" data-av="selfie">选照片</button>
+        <button type="button" data-av="creating">生成中</button>
+        <button type="button" data-av="result">生成结果</button>
+        <button type="button" data-av="fail">生成失败</button>
+        <button type="button" data-av="failbar">失败红框</button>
+      </div>
+      <small>点亮后，下一次操作就会遇到：</small>
+      <div style="margin-top:6px">
+        <button type="button" data-arm="photo">照片不合格</button>
+        <button type="button" data-arm="upload">上传失败</button>
+        <button type="button" data-arm="unknown">提交结果不明</button>
+        <button type="button" data-arm="used">次数被另一端用掉</button>
+        <button type="button" data-arm="gen">生成失败</button>
+        <button type="button" data-arm="more">历史加载失败</button>
+        <button type="button" id="avweek">过 7 天</button>
+      </div>
+    </div>
     <div class="jump" aria-label="语音匹配状态">
       <h2>语音匹配 · 直接切到状态</h2>
       <div>
@@ -129,6 +167,7 @@ var SCREENS = /*SCREENS*/{};
 var phoneEl = document.querySelector('.phone');
 var frames = {};          // name -> iframe (kept alive for tab screens)
 var NOCACHE = { tmatched: 1, devfail: 1, matched: 1, pmatched: 1, preceived: 1, std: 1, pri: 1, text: 1, call: 1, queue: 1, turn: 1, fail: 1, ended: 1 };
+var AVIMGS = /*AVIMGS*/{};
 var DARK = { call: 1, ended: 1 };   // animation pages replay each visit
 var TABS = { plaza: 0, home: 1, messages: 2 };
 var current = null, stack = [];
@@ -180,7 +219,9 @@ function show(name, push, from) {
     if (SHOWS_LEFT[name]) f.contentWindow.postMessage({ left: LEFT }, '*');
     f.classList.add('on');
     if (prev && prev !== f) prev.classList.remove('on');
+    syncAvatar(name);
   });
+  if (current === 'avatar' && name !== 'avatar') avPost({ av: 'hide' });
   current = name;
   if (typeof markJump === 'function') markJump(name);
   phoneEl.classList.toggle('dark', !!DARK[name]);
@@ -205,7 +246,55 @@ tabBtns.forEach(function (b) {
   });
 });
 function preload() { ['plaza', 'messages'].forEach(function (n) { if (!frames[n]) frames[n] = makeFrame(n); }); }
+// ---- avatar editing ----
+// The flow's page stays alive, so a running creation finishes while you browse elsewhere and reports back here.
+var AV = null, avCur = 'bl', avnEl = document.getElementById('avn'), avtEl = document.getElementById('avt'), avtT = 0, AV_ORIG = {};
+function avPost(m) { var f = frames.avatar; if (f) f._ready.then(function () { f.contentWindow.postMessage(m, '*'); }); }
+function openAvatar(m, keepStack) { if (!frames.avatar) frames.avatar = makeFrame('avatar'); avPost(m); if (current !== 'avatar') show('avatar'); }
+function syncAvatar(name) {   // the user's own avatar follows on every page
+  if (name === 'avatar') return;
+  var d; try { d = frames[name] && frames[name].contentDocument; } catch (e) { return; } if (!d) return;
+  var u = AVIMGS[avCur];
+  Array.prototype.forEach.call(d.querySelectorAll('img[alt="Jules"],button[aria-label="My profile"] img'), function (i) { if (i.getAttribute('src') !== u) i.setAttribute('src', u); });
+  var h = name === 'home' && d.querySelector('.phone .avatar'); if (h) h.style.setProperty('background-image', 'url(' + u + ')', 'important');
+  if (name === 'chat') { var st = d.getElementById('avme') || d.head.appendChild(d.createElement('style')); st.id = 'avme'; st.textContent = '.row.me .av{content:url(' + u + ')}'; }
+}
+function avHide() { avnEl.classList.remove('on'); }
+function avMsg(m) {
+  if (m.avCurrent) { avCur = m.avCurrent; Object.keys(frames).forEach(syncAvatar); }
+  if (m.avArm) Array.prototype.forEach.call(document.querySelectorAll('[data-arm="' + m.avArm + '"]'), function (b) { b.classList.toggle('on', !!m.on); });
+  if (m.avToast) { avtEl.querySelector('span').textContent = m.avToast; avtEl.classList.toggle('info', !!m.info); avtEl.style.top = (m.y || (TABS[current] != null ? 716 : 792)) + 'px'; avtEl.classList.add('on'); clearTimeout(avtT); avtT = setTimeout(function () { avtEl.classList.remove('on'); }, 2000); }
+  if (m.avNotice) {
+    avnEl.classList.toggle('ok', !!m.ok);
+    avnEl.querySelector('b').textContent = m.ok ? 'Your new avatar is ready' : 'Your avatar couldn’t be created';
+    avnEl.querySelector('small').textContent = m.ok ? 'View your new look →' : 'Your free creation is still available';
+    var th = avnEl.querySelector('.th'); th.style.backgroundImage = m.ok ? 'url(' + AVIMGS[m.img] + ')' : 'none';
+    th.innerHTML = m.ok ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 16.8v.2"/><circle cx="12" cy="12" r="9.5"/></svg>';
+    avnEl.classList.add('on');
+  }
+}
+avnEl.querySelector('.x').addEventListener('click', avHide);
+avnEl.querySelector('.o').addEventListener('click', function () { avHide(); openAvatar({ av: 'notice', inside: current === 'avatar' ? 1 : 0 }); });
+function avReset() { avHide(); if (frames.avatar) avPost({ av: 'reset' }); }
+Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (b) {
+  b.addEventListener('click', function () {
+    var n = b.getAttribute('data-av'); avHide();
+    if (current !== 'profile') { stack = ['home']; if (current !== 'avatar' || n === 'entry') show('profile'); else stack.push('profile', 'avatar'); }
+    if (n === 'entry') return;
+    openAvatar({ av: 'jump', to: n });
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-arm]'), function (b) {
+  b.addEventListener('click', function () { if (!frames.avatar) frames.avatar = makeFrame('avatar'); avPost({ av: 'arm', k: b.getAttribute('data-arm'), v: b.classList.contains('on') ? 0 : 1 }); });
+});
+document.getElementById('avweek').addEventListener('click', function () { if (!frames.avatar) frames.avatar = makeFrame('avatar'); avPost({ av: 'week' }); });
+
 window.addEventListener('message', function (e) {
+  if (frames.avatar && e.source === frames.avatar.contentWindow && e.data) {
+    if (e.data.avCurrent || e.data.avArm || e.data.avToast || e.data.avNotice) { avMsg(e.data); return; }
+    if (e.data.dark != null) { if (current === 'avatar') phoneEl.classList.toggle('dark', !!e.data.dark); return; }
+  }
+  if (typeof (e.data && e.data.go) === 'string' && e.data.go.indexOf('av:') === 0) { if (current && frames[current] && e.source === frames[current].contentWindow) openAvatar({ av: 'open', view: e.data.go.slice(3) }); return; }
   if (MINI && e.source === MINI.contentWindow && e.data && e.data.go === 'ended') { var mf = MINI; dropMini(); mf.style.visibility = ''; show('ended'); return; }
   if (e.data && e.data.go === 'mini' && current === 'call') { minimizeCall(); return; }
   if (!current || !frames[current] || e.source !== frames[current].contentWindow || !e.data) return;
@@ -270,7 +359,7 @@ function dropMini() { if (!MINI) return; MINI = null; miniEl.classList.remove('o
     miniPos.x = miniPos.x + 34 < 201 ? 12 : 402 - 68 - 12; miniPlace();   // snap to the nearest edge
   });
 })();
-document.getElementById('restart').addEventListener('click', function () { LEFT = 3; FAILED = 0; QUEUED = 0; STD_OK = 0; if (MINI) { MINI.style.visibility = ''; dropMini(); } show('home'); });
+document.getElementById('restart').addEventListener('click', function () { LEFT = 3; FAILED = 0; QUEUED = 0; STD_OK = 0; avReset(); if (MINI) { MINI.style.visibility = ''; dropMini(); } show('home'); });
 // Dev shortcut: jump straight to a voice-match state (Back from there returns to the Voice Match launch page).
 Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (b) {
   b.addEventListener('click', function () {
@@ -311,10 +400,10 @@ function fit() {
   document.body.classList.remove('m');
   st.style.position = st.style.left = st.style.top = st.style.transformOrigin = '';
   var wide = vw > 900;
-  var w = wide ? 402 + 44 + 220 + 40 : 402 + 24;
+  var w = wide ? 402 + 44 + 300 + 40 : 402 + 24;
   var s = Math.min(1, (vh - 40) / 874, (vw - 16) / w);
   if (vw <= 440) s = Math.min(vw / 402, vh / 874);
-  st.style.transform = 'scale(' + s + ')' + (wide ? ' translateX(-133px)' : '');
+  st.style.transform = 'scale(' + s + ')' + (wide ? ' translateX(-172px)' : '');
 }
 window.addEventListener('resize', fit);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);

@@ -187,7 +187,14 @@ screens['text'] = think('TextThink.dc.html', "new PearlOrb(c, { palette: POPUP_M
 
 h, b, lib = parts('ProfileMe.dc.html')
 PSCROLL = open(S + '/tools/profile_scroll.js').read()
-screens['profile'] = page(h, clean(b), lib + "\nmountGravityTags(document.querySelector('[data-cover]'), document.querySelector('[data-cloud]'));\n" + PSCROLL +
+b = clean(b)
+# Avatar editing entry: the avatar and its pencil open Avatar, the gear opens Settings (both live in demo/avatar.html)
+_a = re.search(r'<img src="[^"]*" alt="Jules"[^>]*>', b)
+assert _a and b.count('aria-label="Settings"') == 1
+b = b.replace(_a.group(0), '<button data-go="av:avatar" aria-label="Edit avatar" style="position:relative;display:block;width:96px;height:96px;padding:0;border:0;background:none;cursor:pointer">' + _a.group(0) +
+    '<span style="position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;background:#FFFFFF;box-shadow:0 3px 8px rgba(59,36,112,0.2);color:#6A48D6;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20Z"></path><path d="m14.500 6 3.500 3.500"></path></svg></span></button>')
+b = b.replace('aria-label="Settings"', 'data-go="av:settings" aria-label="Settings"')
+screens['profile'] = page(h, b, lib + "\nmountGravityTags(document.querySelector('[data-cover]'), document.querySelector('[data-cloud]'));\n" + PSCROLL +
     "\nvar _pn = document.querySelector('button[aria-label=\"Back\"]').parentNode; _pn.style.position = 'fixed';\n"
     "mountProfileScroll(window, _pn, document.querySelector('[data-cover]'), { name: 'Jules' });\n", scroll=True)
 
@@ -255,6 +262,14 @@ h, b, lib = parts('Messages.dc.html')
 b = clean(b).replace(' ref="{{ scRef }}"', '')
 screens['messages'] = page(h, b, lib + "\nvar _sc = document.querySelector('[data-msc]'); mountMsgScroll(_sc);\nwindow.addEventListener('message', function (e) { if (e.data && e.data.toTop) _sc.scrollTo({ top: 0, behavior: 'smooth' }); });\n")
 
+# Avatar editing (PRD 2026-11-25): Settings / Profile / Avatar / photo / creating / result in one stateful page
+AVIMG = {'bl': 'avatar.png', 'g1': 'av-gen1.jpg', 'g2': 'av-gen2.jpg', 'g3': 'av-gen3.jpg', 'g4': 'av-gen4.jpg',
+         'd1': 'a1.jpg', 'd2': 'a3.jpg', 'd3': 'a2.jpg', 'd4': 'a4.jpg', 'd5': 'a5.jpg', 'd6': 'a6.jpg',
+         'selfie': 'av-selfie.jpg', 'p1': 'coffee.jpg', 'p2': 'yosemite.jpg', 'p3': 'bike.jpg', 'p4': 'breakfast.jpg', 'p5': 'vegetables.jpg'}
+AVURI = {k: (data_uri(v, 740, 76) if k[0] == 'g' or k == 'selfie' else data_uri(v, 260) if k[0] == 'p' else img(v)) for k, v in AVIMG.items()}
+screens['avatar'] = open(S + '/demo/avatar.html').read().replace('%%IMGCSS%%',
+    ':root{--bg:url(%s)}' % data_uri('av-bg.jpg') + ''.join('.i-%s{background-image:url(%s)}' % kv for kv in AVURI.items()))
+
 def premul(v):
     v = v.replace("premultipliedAlpha: false", "premultipliedAlpha: true")
     return v.replace("gl_FragColor=vec4(col,edge*glassAlpha);", "float pa=edge*glassAlpha;gl_FragColor=vec4(col*pa,pa);")
@@ -267,7 +282,7 @@ for k, v in screens.items():
 
 os.makedirs(S + '/demo/screens', exist_ok=True)
 for _k, _v in screens.items(): open(S + '/demo/screens/' + _k + '.html', 'w').write(_v)
-shell = open(S + '/demo/shell.html').read().replace('/*SCREENS*/{}', json.dumps(screens).replace('</', '<\\/')).replace('/*ORB*/', img('orb-static.png'))
+shell = open(S + '/demo/shell.html').read().replace('/*SCREENS*/{}', json.dumps(screens).replace('</', '<\\/')).replace('/*ORB*/', img('orb-static.png')).replace('/*AVIMGS*/{}', json.dumps({k: v for k, v in AVURI.items() if k[0] in 'bdg'}))
 
 import re as _re, base64 as _b64
 _F=_b64.b64encode(open(S+'/demo/outfit.woff2','rb').read()).decode()
